@@ -16,10 +16,13 @@ Region identified as SOUTH KOREA: the file's 1/31/21 row (78,508 confirmed,
      Verified to be the same data: its isotonic March prediction 1198.11 is
      reproduced exactly (= March forecast 855.17 + 31 x Dec-1 offset 11.06).
 
-Model:  pred_t = forecast_t * r_t   on regular days
-        r_t    = c_month + slope * active_t        (slope from Dec-Jan data,
-                                                    c_month pinned to totals)
-        holidays -> ~0, holiday eve -> small bump.
+Model:  pred_t = forecast_t * r_t * h_t * u_t   on regular days
+        r_t = b0 + b1 * log(active_t) + b2 * [Level 2.5 distancing]
+                                          (fitted on Dec-Jan clean weekdays)
+        h_t = 1.05 on the 3 working days before a holiday, otherwise 1
+        u_t = uplift that scales each month to its known total, larger
+              inside the company-event window
+        holidays -> fixed values (0 for Seollal, 2 for Mar 1)
 """
 import os, sys, warnings
 import numpy as np, pandas as pd
