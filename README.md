@@ -76,10 +76,22 @@ disappears for every method, so a real forecast would depend heavily on predicti
 | File | Contents |
 |---|---|
 | [`demand_forecast_model.xlsx`](demand_forecast_model.xlsx) | The full model with live formulas, including the sales and case data |
+| [`solution.py`](solution.py) | Python version of the model; it reproduces the 59 predictions exactly |
+| [`korea_active.csv`](korea_active.csv) | South Korea's official case counts for February and March 2021 |
+| [`raw_data/`](raw_data) | Course data: daily sales, the old forecast, case counts and a blank submission template |
 | [`submission.csv`](submission.csv) | Predicted sales for each of the 59 days |
 | [`docs/report.pdf`](docs/report.pdf) | Two-page report: variable tests, method, validation and risks |
 
 To explore the model, open the workbook and change a yellow cell on the `Inputs` sheet. The forecast recalculates.
+
+To run the Python version:
+
+```
+pip install numpy pandas scikit-learn matplotlib openpyxl
+python solution.py
+```
+
+It prints the variable tests and monthly totals, then writes the predictions and charts to the project folder.
 
 ## Limitations
 
@@ -88,5 +100,5 @@ To explore the model, open the workbook and change a yellow cell on the `Inputs`
 - The company is not named in the data. The report infers that it is OB Beer (AB InBev Korea), and the event windows
   depend on that being right.
 - How much of the gap to assign to company events is a judgment call that December and January data cannot test.
-- The Python scripts mentioned in the report and workbook are not in this repository. The comparison results for the
-  other methods came from them.
+- The blind January comparison came from a separate script, `backtest.py`, that is not in this repository.
+  `solution.py` runs a different backtest, in which each month's total sales are already known.

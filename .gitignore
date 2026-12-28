@@ -2,3 +2,9 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Files written by solution.py
+/submission_solution.xlsx
+/prediction_detail.csv
+/variable_strength.csv
+/figures.png
